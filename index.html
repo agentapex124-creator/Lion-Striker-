@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lion Striker</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- MediaPipe Hands for optional Hand Cam controls -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top HUD -->
+    <div class="hud">
+      <div>
+        <div class="label" id="playerLabel">Lion</div>
+        <div class="bar"><div id="playerHp" class="fill player-fill"></div></div>
+      </div>
+      <div class="status-box">
+        <div id="roundStatus">READY</div>
+        <button id="modeMenuBtn" type="button" class="secondary-btn">Change Mode</button>
+        <button id="startBtn" type="button">Restart</button>
+        <button id="muteBtn" type="button">Mute: Off</button>
+      </div>
+      <div>
+        <div class="label">Enemy</div>
+        <div class="bar"><div id="enemyHp" class="fill enemy-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Arena wrapper for start overlay & hand cam preview -->
+    <div class="arena-wrap">
+      <canvas id="gameCanvas" width="920" height="440"></canvas>
+
+      <!-- Optional Hand Cam preview -->
+      <div id="camPreview" class="cam-preview hidden">
+        <video id="webcam" playsinline muted></video>
+        <div id="camGestureText" class="cam-gesture">Waiting for hand...</div>
+      </div>
+
+      <!-- Start Screen: Choose Control Mode -->
+      <div id="startOverlay" class="overlay">
+        <div class="overlay-card">
+          <h1>LION STRIKER</h1>
+          <p class="subtitle">Choose how you want to play:</p>
+          <div class="mode-buttons">
+            <button type="button" data-mode="keyboard">
+              ⌨️ Keyboard Controls
+              <span>A/D Move • S Block • L Punch • K Kick</span>
+            </button>
+            <button type="button" data-mode="mobile">
+              📱 Mobile Touch Controls
+              <span>On-screen buttons for phones & tablets</span>
+            </button>
+            <button type="button" data-mode="handcam">
+              📷 Hand Cam Controls
+              <span>Move hand left/right • Fist = Punch • Peace = Kick • Open = Block</span>
+            </button>
+          </div>
+          <p id="camStatus" class="cam-status"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- On-screen Mobile Controls (shown only in Mobile Touch mode) -->
+    <div id="touchControls" class="touch-controls hidden" aria-label="Touch controls">
+      <div class="move-pad">
+        <button type="button" data-key="KeyA">◀ Left</button>
+        <button type="button" data-key="KeyD">Right ▶</button>
+        <button type="button" data-key="KeyS">🛡 Block</button>
+      </div>
+      <div class="action-pad">
+        <button type="button" data-key="KeyL">👊 Punch</button>
+        <button type="button" data-key="KeyK">🦵 Kick</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load sound.js BEFORE script.js -->
+  <script src="sound.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
